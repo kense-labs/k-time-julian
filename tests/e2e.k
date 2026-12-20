@@ -16,5 +16,10 @@ fn main() {
     // 03: 2024-02-29 leap roundtrip
     assert(time_julian::to_julian(2024, 2, 29, jdn) == 0);
     assert(time_julian::from_julian(jdn, c) == 0 && c.year == 2024 && c.month == 2 && c.day == 29);
+
+    // 04: 30-day month boundary & ok diagnostic
+    assert(time_julian::to_julian(2024, 4, 30, jdn) == 0);
+    assert(time_julian::to_julian(2024, 4, 31, jdn) == 1);
+    assert(time_julian::julian_diagnostic(0) == "ok");
     print("E2E OK");
 }
