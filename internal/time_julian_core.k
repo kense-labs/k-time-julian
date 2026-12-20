@@ -1,4 +1,4 @@
-namespace core;
+namespace time_julian_core;
 import std;
 
 fn is_leap(y: i64) -> bool {

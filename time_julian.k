@@ -1,6 +1,6 @@
 namespace time_julian;
 import std;
-import .internal.core;
+import .internal.time_julian_core;
 
 struct CivilDate {
     year:  i64 = 1970,
@@ -15,16 +15,16 @@ fn julian_diagnostic(rc: i64) -> const u8[:] {
 
 fn to_julian(year: i64, month: i64, day: i64, jdn: i64&) -> i64 {
     jdn = 0;
-    if !core::valid_civil(year, month, day) {
+    if !time_julian_core::valid_civil(year, month, day) {
         return 1;
     }
-    jdn = core::civil_to_jdn(year, month, day);
+    jdn = time_julian_core::civil_to_jdn(year, month, day);
     return 0;
 }
 
 fn from_julian(jdn: i64, out: CivilDate&) -> i64 {
     var y: i64 = 0; var m: i64 = 0; var d: i64 = 0;
-    core::jdn_to_civil(jdn, y, m, d);
+    time_julian_core::jdn_to_civil(jdn, y, m, d);
     out = CivilDate { year: y, month: m, day: d };
     return 0;
 }
