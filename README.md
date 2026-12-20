@@ -1,6 +1,6 @@
 # k-time-julian
 
-K0058 · 儒略日换算 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0058 · 儒略日换算 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 公历与天文儒略日(JDN)/简化儒略日(MJD)双向换算器，严格校验平闰年及每月天数，拒绝超界日期。
 
@@ -11,7 +11,7 @@ K0058 · 儒略日换算 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import time_julian;`：
 
 ```sh
-k add kense-labs/k-time-julian --version "^0.1.0"
+k add kense-labs/k-time-julian --version "^0.1.1"
 k lock
 k audit
 ```
