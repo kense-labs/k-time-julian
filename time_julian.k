@@ -8,12 +8,12 @@ struct CivilDate {
     day:   i64 = 1,
 }
 
-fn julian_diagnostic(rc: i64) -> const u8[:] {
+inline fn julian_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid gregorian civil date";
 }
 
-fn to_julian(year: i64, month: i64, day: i64, jdn: i64&) -> i64 {
+inline fn to_julian(year: i64, month: i64, day: i64, jdn: i64&) -> i64 {
     jdn = 0;
     if !time_julian_core::valid_civil(year, month, day) {
         return 1;
@@ -22,13 +22,13 @@ fn to_julian(year: i64, month: i64, day: i64, jdn: i64&) -> i64 {
     return 0;
 }
 
-fn from_julian(jdn: i64, out: CivilDate&) -> i64 {
+inline fn from_julian(jdn: i64, out: CivilDate&) -> i64 {
     var y: i64 = 0; var m: i64 = 0; var d: i64 = 0;
     time_julian_core::jdn_to_civil(jdn, y, m, d);
     out = CivilDate { year: y, month: m, day: d };
     return 0;
 }
 
-fn to_mjd(jdn: i64) -> i64 {
+inline fn to_mjd(jdn: i64) -> i64 {
     return jdn - 2400001;
 }

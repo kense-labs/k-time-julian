@@ -1,11 +1,11 @@
 namespace time_julian_core;
 import std;
 
-fn is_leap(y: i64) -> bool {
+inline fn is_leap(y: i64) -> bool {
     return (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
 }
 
-fn valid_civil(y: i64, m: i64, d: i64) -> bool {
+inline fn valid_civil(y: i64, m: i64, d: i64) -> bool {
     if m < 1 || m > 12 || d < 1 { return false; }
     var dim: i64 = 31;
     if m == 2 { dim = if is_leap(y) { 29 } else { 28 }; }
@@ -13,7 +13,7 @@ fn valid_civil(y: i64, m: i64, d: i64) -> bool {
     return d <= dim;
 }
 
-fn civil_to_jdn(y_in: i64, m: i64, d: i64) -> i64 {
+inline fn civil_to_jdn(y_in: i64, m: i64, d: i64) -> i64 {
     let y = if m <= 2 { y_in - 1 } else { y_in };
     let era = if y >= 0 { y / 400 } else { (y - 399) / 400 };
     let yoe = y - era * 400;
@@ -24,7 +24,7 @@ fn civil_to_jdn(y_in: i64, m: i64, d: i64) -> i64 {
     return unix_days + 2440588;
 }
 
-fn jdn_to_civil(jdn: i64, y_out: i64&, m_out: i64&, d_out: i64&) {
+inline fn jdn_to_civil(jdn: i64, y_out: i64&, m_out: i64&, d_out: i64&) {
     let z = jdn - 2440588 + 719468;
     let era = if z >= 0 { z / 146097 } else { (z - 146096) / 146097 };
     let doe = z - era * 146097;
